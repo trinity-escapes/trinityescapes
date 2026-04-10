@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trinity Escapes LLC | Anchorage Stay</title>
+    <meta
+      name="description"
+      content="Trinity Escapes LLC offers a comfortable Anchorage stay near the airport, downtown, and Alaska adventure routes."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f3efe5;
+        --sand: #e3d4ba;
+        --pine: #1f4c43;
+        --pine-deep: #14362f;
+        --ink: #1f2623;
+        --mist: #dae8e2;
+        --sun: #d78642;
+        --card: rgba(255, 252, 246, 0.8);
+        --line: rgba(31, 38, 35, 0.12);
+        --shadow: 0 20px 60px rgba(20, 54, 47, 0.14);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Manrope", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(215, 134, 66, 0.18), transparent 28%),
+          radial-gradient(circle at top right, rgba(31, 76, 67, 0.16), transparent 32%),
+          linear-gradient(180deg, #f7f3ea 0%, #efe7d7 100%);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 2rem));
+        margin: 0 auto;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.45rem 0.8rem;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(10px);
+        font-size: 0.82rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        backdrop-filter: blur(14px);
+        background: rgba(247, 243, 234, 0.78);
+        border-bottom: 1px solid rgba(31, 38, 35, 0.08);
+      }
+
+      .site-header .shell {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 0;
+      }
+
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 0.15rem;
+      }
+
+      .brand-mark {
+        font-family: "Playfair Display", serif;
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .brand-sub {
+        font-size: 0.84rem;
+        color: rgba(31, 38, 35, 0.72);
+      }
+
+      .header-links {
+        display: flex;
+        gap: 0.8rem;
+        align-items: center;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        border-radius: 999px;
+        padding: 0.95rem 1.4rem;
+        font-weight: 800;
+        transition:
+          transform 180ms ease,
+          box-shadow 180ms ease,
+          background-color 180ms ease;
+      }
+
+      .button:hover {
+        transform: translateY(-2px);
+      }
+
+      .button-primary {
+        color: #fff;
+        background: linear-gradient(135deg, var(--pine) 0%, var(--pine-deep) 100%);
+        box-shadow: 0 16px 36px rgba(20, 54, 47, 0.26);
+      }
+
+      .button-secondary {
+        color: var(--pine-deep);
+        background: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(31, 76, 67, 0.18);
+      }
+
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 5rem 0 4rem;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 2rem auto auto -8rem;
+        width: 20rem;
+        height: 20rem;
+        border-radius: 50%;
+        background: rgba(215, 134, 66, 0.14);
+        filter: blur(10px);
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 2rem;
+        align-items: stretch;
+      }
+
+      .hero-copy {
+        position: relative;
+        padding: 3rem;
+        border-radius: 32px;
+        background:
+          linear-gradient(160deg, rgba(20, 54, 47, 0.88), rgba(31, 76, 67, 0.78)),
+          linear-gradient(45deg, rgba(255, 255, 255, 0.08), transparent);
+        color: #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-copy h1 {
+        margin: 1rem 0;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2.8rem, 6vw, 5rem);
+        line-height: 0.96;
+      }
+
+      .hero-copy p {
+        max-width: 38rem;
+        margin: 0 0 1.5rem;
+        font-size: 1.05rem;
+        line-height: 1.75;
+        color: rgba(255, 255, 255, 0.86);
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+      }
+
+      .hero-note {
+        margin-top: 1.3rem;
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      .hero-panel {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .feature-card,
+      .detail-card,
+      .story-card,
+      .cta-panel {
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        background: var(--card);
+        backdrop-filter: blur(10px);
+        box-shadow: var(--shadow);
+      }
+
+      .feature-card {
+        padding: 1.5rem;
+      }
+
+      .feature-card strong {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-size: 1.05rem;
+      }
+
+      .feature-card p {
+        margin: 0;
+        color: rgba(31, 38, 35, 0.75);
+        line-height: 1.6;
+      }
+
+      .feature-stack {
+        display: grid;
+        gap: 1rem;
+      }
+
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .stat {
+        padding: 1.3rem;
+        border-radius: 24px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(248, 241, 229, 0.8));
+        border: 1px solid rgba(31, 38, 35, 0.08);
+      }
+
+      .stat-value {
+        display: block;
+        margin-bottom: 0.25rem;
+        font-size: 1.85rem;
+        font-weight: 800;
+        color: var(--pine-deep);
+      }
+
+      .stat-label {
+        font-size: 0.95rem;
+        color: rgba(31, 38, 35, 0.74);
+      }
+
+      section {
+        padding: 2rem 0 4rem;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        align-items: end;
+        margin-bottom: 1.75rem;
+      }
+
+      .section-head h2 {
+        margin: 0;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 3rem);
+        line-height: 1.04;
+      }
+
+      .section-head p {
+        max-width: 34rem;
+        margin: 0;
+        line-height: 1.75;
+        color: rgba(31, 38, 35, 0.76);
+      }
+
+      .detail-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+      }
+
+      .detail-card {
+        padding: 1.5rem;
+      }
+
+      .detail-card h3 {
+        margin: 0 0 0.65rem;
+        font-size: 1.1rem;
+      }
+
+      .detail-card p {
+        margin: 0;
+        line-height: 1.7;
+        color: rgba(31, 38, 35, 0.74);
+      }
+
+      .story-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 1rem;
+      }
+
+      .story-card {
+        padding: 2rem;
+      }
+
+      .story-card h3 {
+        margin-top: 0;
+        margin-bottom: 0.75rem;
+        font-size: 1.35rem;
+      }
+
+      .story-card p {
+        margin: 0;
+        line-height: 1.8;
+        color: rgba(31, 38, 35, 0.76);
+      }
+
+      .location-points {
+        display: grid;
+        gap: 0.85rem;
+        margin-top: 1.2rem;
+      }
+
+      .location-points span {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.65rem;
+        font-weight: 600;
+      }
+
+      .location-points span::before {
+        content: "";
+        width: 0.7rem;
+        height: 0.7rem;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--sun), #e4a365);
+        box-shadow: 0 0 0 5px rgba(215, 134, 66, 0.16);
+      }
+
+      .cta-panel {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1.25rem;
+        align-items: center;
+        padding: 2rem;
+      }
+
+      .cta-panel h2 {
+        margin: 0 0 0.35rem;
+        font-family: "Playfair Display", serif;
+        font-size: clamp(2rem, 4vw, 2.8rem);
+      }
+
+      .cta-panel p {
+        margin: 0;
+        line-height: 1.7;
+        color: rgba(31, 38, 35, 0.75);
+      }
+
+      .site-footer {
+        padding: 0 0 2.5rem;
+      }
+
+      .site-footer .shell {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(31, 38, 35, 0.1);
+        color: rgba(31, 38, 35, 0.7);
+        font-size: 0.95rem;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(24px);
+        animation: rise 700ms ease forwards;
+      }
+
+      .reveal:nth-child(2) {
+        animation-delay: 100ms;
+      }
+
+      .reveal:nth-child(3) {
+        animation-delay: 180ms;
+      }
+
+      .reveal:nth-child(4) {
+        animation-delay: 260ms;
+      }
+
+      @keyframes rise {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 900px) {
+        .hero-grid,
+        .detail-grid,
+        .story-grid,
+        .cta-panel {
+          grid-template-columns: 1fr;
+        }
+
+        .section-head,
+        .site-footer .shell,
+        .site-header .shell {
+          align-items: start;
+          flex-direction: column;
+        }
+
+        .hero-copy {
+          padding: 2rem;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .hero {
+          padding-top: 3rem;
+        }
+
+        .header-links {
+          width: 100%;
+        }
+
+        .header-links .button {
+          width: 100%;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .stat-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-actions .button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="shell">
+        <div class="brand">
+          <span class="brand-mark">Trinity Escapes LLC</span>
+          <span class="brand-sub">Comfortable Anchorage stays with a calm Alaska feel</span>
+        </div>
+        <div class="header-links">
+          <a class="button button-primary" href="https://www.airbnb.com/rooms/930039809223292057" target="_blank" rel="noreferrer">
+            Book on Airbnb
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="shell hero-grid">
+          <div class="hero-copy reveal">
+            <span class="eyebrow">Anchorage Bed &amp; Breakfast Stay</span>
+            <h1>Convenience, comfort, and a soft landing in Anchorage.</h1>
+            <p>
+              Trinity Escapes LLC offers a relaxed home base for travelers who want easy airport access,
+              quick downtown connections, and a welcoming place to settle in between Alaska adventures.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://www.airbnb.com/rooms/930039809223292057" target="_blank" rel="noreferrer">
+                Reserve Your Stay
+              </a>
+              <a class="button button-secondary" href="#stay-details">Explore the Space</a>
+            </div>
+            <p class="hero-note">
+              Designed for easy arrivals, restful evenings, and travelers who want practical comfort without losing the local Alaska character.
+            </p>
+          </div>
+
+          <div class="hero-panel">
+            <div class="feature-card reveal">
+              <strong>Near airport and adventure routes</strong>
+              <p>
+                Stay close to Anchorage International Airport, Lake Hood, downtown attractions, and the major roads that lead into the rest of Alaska.
+              </p>
+            </div>
+            <div class="feature-stack">
+              <div class="feature-card reveal">
+                <strong>Easy, independent check-in</strong>
+                <p>
+                  Self check-in makes late arrivals simple, so your trip can begin on your schedule.
+                </p>
+              </div>
+              <div class="feature-card reveal">
+                <strong>Pet-friendly and work-ready</strong>
+                <p>
+                  Fast wifi, practical amenities, and a flexible setup make the stay comfortable for both leisure and extended visits.
+                </p>
+              </div>
+            </div>
+            <div class="stat-grid reveal">
+              <div class="stat">
+                <span class="stat-value">2BR</span>
+                <span class="stat-label">Comfortable two-bedroom layout</span>
+              </div>
+              <div class="stat">
+                <span class="stat-value">4 Guests</span>
+                <span class="stat-label">Ideal for couples, families, or small groups</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="stay-details">
+        <div class="shell">
+          <div class="section-head">
+            <h2>What guests can expect</h2>
+            <p>
+              This first landing page is focused on the current Anchorage B&amp;B-style offering and highlights the practical features guests care about most when choosing a home base.
+            </p>
+          </div>
+          <div class="detail-grid">
+            <article class="detail-card reveal">
+              <h3>Room to settle in</h3>
+              <p>
+                A fully furnished two-bedroom apartment with a straightforward, comfortable setup that makes it easy to unpack, breathe, and feel at home.
+              </p>
+            </article>
+            <article class="detail-card reveal">
+              <h3>Fast, modern essentials</h3>
+              <p>
+                Guests have access to fast wifi, kitchen essentials, television, and on-site parking for a stay that feels convenient instead of improvised.
+              </p>
+            </article>
+            <article class="detail-card reveal">
+              <h3>Flexible for real travel days</h3>
+              <p>
+                Self check-in, close airport access, and a calm residential setting support both quick stopovers and longer Anchorage stays.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="shell">
+          <div class="section-head">
+            <h2>Anchorage, without the friction</h2>
+            <p>
+              The Turnagain area gives guests a quieter neighborhood feel while keeping some of Anchorage’s best-known destinations within easy reach.
+            </p>
+          </div>
+          <div class="story-grid">
+            <article class="story-card reveal">
+              <h3>Well positioned for arrivals and departures</h3>
+              <p>
+                For guests flying in, flying out, or fitting multiple destinations into one trip, location matters. Trinity Escapes keeps you close to Anchorage International Airport and Lake Hood while still making it easy to head downtown, explore the coastline, or connect to the road system for day trips beyond the city.
+              </p>
+            </article>
+            <article class="story-card reveal">
+              <h3>Close to the places that make Anchorage memorable</h3>
+              <p>
+                Nearby highlights include the Tony Knowles Coastal Trail, Earthquake Park, the Alaska Aviation Museum, and the views along Cook Inlet. It is a practical place to stay, but it also places guests close to the scenery, history, and sense of scale that people come to Alaska to experience.
+              </p>
+              <div class="location-points">
+                <span>Minutes from Anchorage International Airport</span>
+                <span>Easy access to downtown dining and shopping</span>
+                <span>Near Lake Hood and coastal recreation</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="shell">
+          <div class="cta-panel reveal">
+            <div>
+              <h2>Stay with Trinity Escapes</h2>
+              <p>
+                Book the Anchorage stay directly through Airbnb today. More Trinity Escapes offerings, including future custom furniture and art lines, can be added into this site as the brand grows.
+              </p>
+            </div>
+            <a class="button button-primary" href="https://www.airbnb.com/rooms/930039809223292057" target="_blank" rel="noreferrer">
+              View Listing
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell">
+        <span>Trinity Escapes LLC</span>
+        <span>Anchorage, Alaska</span>
+      </div>
+    </footer>
+  </body>
+</html>
